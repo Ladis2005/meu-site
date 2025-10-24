@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grooveland - Rave Arena (mockup)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="time">14:34</div>
+      <div class="battery">73%</div>
+    </header>
+  <section class="card">
+  <div class="poster-bg"></div>
+
+  <div class="buttons">
+    <button class="btn option" onclick="showSuccess('Normal Fase 1')">NORMAL Fase 1 - 1 000 MT</button>
+    <button class="btn option" onclick="showSuccess('VIP Fase 1')">VIP FASE 1 - 2 200 MT</button>
+    <button class="btn option" onclick="showSuccess('Pack 6 Normais')">Pack de 6 Normais - 4 800 MT</button>
+  </div>
+
+  <div class="success-message" id="successMessage">
+    ✅ Pagamento realizado com sucesso!  
+    <span id="ticketType"></span>
+  </div>
+
+  <footer class="socials">
+    <a href="#" class="social">📸</a>
+    <a href="#" class="social">💬</a>
+  </footer>
+</section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" id="closeBtn">&times;</button>
+      <h2 id="modalTitle">Confirmar compra</h2>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button id="confirmBtn" class="btn confirm">Confirmar</button>
+        <button id="cancelBtn" class="btn cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+function showSuccess(type) {
+  const msg = document.getElementById('successMessage');
+  const ticket = document.getElementById('ticketType');
+
+  ticket.textContent = ` (${type})`;
+  msg.classList.add('show');
+
+  setTimeout(() => {
+    msg.classList.remove('show');
+  }, 4000);
+}
+</script>
+</body>
+</html>
